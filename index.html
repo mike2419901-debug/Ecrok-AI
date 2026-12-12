@@ -1,0 +1,188 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#111318">
+<link rel="manifest" href="manifest.json">
+<title>Ecrok AI</title>
+<style>
+:root{--bg:#111318;--panel:#1b1f28;--panel2:#252b36;--text:#f4f5f7;--muted:#aab1bf;--red:#e53935;--line:#303744}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font:16px system-ui,-apple-system,Segoe UI,sans-serif;min-height:100vh}
+.app{max-width:760px;margin:auto;min-height:100dvh;display:flex;flex-direction:column}
+header{display:flex;align-items:center;gap:12px;padding:16px;border-bottom:1px solid var(--line);position:sticky;top:0;background:#111318ee;backdrop-filter:blur(12px);z-index:2}
+.logo{width:42px;height:42px;border-radius:13px;background:linear-gradient(145deg,#ff625c,#b91622);display:grid;place-items:center;font-size:26px;font-weight:900}
+.brand{font-size:20px;font-weight:800;letter-spacing:.2px}.sub{font-size:12px;color:var(--muted)}
+.status{margin-left:auto;border:1px solid #335c43;color:#8ce0a7;border-radius:99px;padding:5px 9px;font-size:11px}
+main{flex:1;padding:20px 16px 14px;display:flex;flex-direction:column;gap:16px}
+.welcome{padding:24px 18px;border-radius:22px;background:radial-gradient(circle at 90% 0,#5b202b 0,transparent 42%),linear-gradient(135deg,#242a36,#191d26);border:1px solid var(--line)}
+h1{font-size:28px;line-height:1.15;margin:0 0 9px}.welcome p{color:var(--muted);margin:0;line-height:1.5}
+.quick{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.quick button{background:var(--panel);border:1px solid var(--line);color:var(--text);border-radius:14px;padding:13px;text-align:left;font:inherit;cursor:pointer}
+.quick b{display:block;font-size:14px;margin-bottom:4px}.quick span{color:var(--muted);font-size:12px}
+#chat{display:flex;flex-direction:column;gap:12px}
+.msg{max-width:88%;padding:12px 14px;border-radius:17px;line-height:1.45;white-space:pre-wrap;overflow-wrap:anywhere}
+.bot{background:var(--panel2);border:1px solid var(--line);align-self:flex-start;border-bottom-left-radius:5px}
+.user{background:#9e2528;align-self:flex-end;border-bottom-right-radius:5px}
+.note{font-size:11px;color:var(--muted);text-align:center;line-height:1.4;padding:0 10px}
+.tools{display:flex;gap:8px;flex-wrap:wrap}
+.toolbtn{background:var(--panel2);border:1px solid var(--line);color:var(--text);border-radius:12px;padding:10px 12px;font:inherit;font-size:13px;cursor:pointer}
+.toolbtn.active{border-color:var(--red);background:#382126}
+.toolpanel{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:14px;display:none;gap:10px}
+.toolpanel.show{display:flex;flex-direction:column}
+.toolpanel input{background:#11151c;border:1px solid var(--line);border-radius:11px;padding:12px;width:100%}
+.toolpanel button{background:var(--red);color:white;border:0;border-radius:11px;padding:11px 14px;font:inherit;cursor:pointer}
+.toolpanel button:disabled{opacity:.55;cursor:not-allowed}
+.generated{max-width:100%;border-radius:14px;border:1px solid var(--line);margin-top:8px}
+.smallmuted{color:var(--muted);font-size:12px;line-height:1.4}
+.voice-row{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.voice-state{font-size:12px;color:#ffaaa6}
+.composer{position:sticky;bottom:0;padding:12px 14px calc(12px + env(safe-area-inset-bottom));background:#111318ee;border-top:1px solid var(--line);backdrop-filter:blur(12px)}
+form{display:flex;gap:9px;background:var(--panel);border:1px solid var(--line);padding:7px;border-radius:17px}
+input{flex:1;min-width:0;background:transparent;border:0;outline:0;color:var(--text);font:inherit;padding:8px}
+.send{width:44px;height:44px;border:0;border-radius:13px;background:var(--red);color:white;font-size:20px;cursor:pointer}
+button:focus-visible,input:focus-visible{outline:2px solid #ff7772;outline-offset:2px}
+@media(min-width:600px){main{padding:26px}.welcome{padding:30px}.quick{grid-template-columns:repeat(4,1fr)}}
+</style>
+</head>
+<body>
+<div class="app">
+<header>
+ <div class="logo">E</div>
+ <div><div class="brand">Ecrok AI</div><div class="sub">Твой ИИ-помощник</div></div>
+ <div class="status">● Демо-режим</div>
+</header>
+<main>
+ <section class="welcome" id="welcome">
+  <h1>Привет! Я Ecrok AI 👋</h1>
+  <p>Помогу придумать идею, написать текст, разобраться с учёбой или спланировать проект. С чего начнём?</p>
+ </section>
+ <section class="quick" id="quick">
+  <button data-prompt="Придумай идею для игры"><b>🎮 Идея для игры</b><span>Придумать игровой проект</span></button>
+  <button data-prompt="Помоги написать историю"><b>✍️ Написать историю</b><span>Сюжет и персонажи</span></button>
+  <button data-prompt="Объясни мне сложную тему простыми словами"><b>🧠 Объяснить тему</b><span>Понятно и по шагам</span></button>
+  <button data-prompt="Предложи идеи для творчества"><b>💡 Новые идеи</b><span>Вдохновение и планы</span></button>
+ </section>
+ <div class="tools">
+  <button class="toolbtn" id="voiceToggle" type="button">🎙️ Голос</button>
+  <button class="toolbtn" id="imageToggle" type="button">🎨 Создать изображение</button>
+ </div>
+ <section class="toolpanel" id="voicePanel">
+  <b>Голосовое общение</b>
+  <div class="voice-row">
+   <button id="listenBtn" type="button">🎙️ Начать говорить</button>
+   <button class="toolbtn" id="stopVoiceBtn" type="button">🔇 Остановить голос</button>
+  </div>
+  <label class="smallmuted"><input id="speakReplies" type="checkbox" checked style="width:auto;vertical-align:middle"> Озвучивать ответы Ecrok AI</label>
+  <div class="voice-state" id="voiceState">Нажми «Начать говорить» и разреши доступ к микрофону.</div>
+  <div class="smallmuted">Голосовые функции зависят от браузера. Обычно распознавание речи работает в Chrome при открытии сайта через HTTPS.</div>
+ </section>
+ <section class="toolpanel" id="imagePanel">
+  <b>Генератор изображений</b>
+  <input id="imagePrompt" placeholder="Например: красно-белый троллейбус в городе">
+  <button id="generateBtn" type="button">✨ Создать изображение</button>
+  <div class="smallmuted" id="imageStatus">Для реальной генерации нужно подключить серверный API изображений. Не вставляй секретный API-ключ в приложение.</div>
+  <div id="imageResult"></div>
+ </section>
+ <section id="chat" aria-live="polite"></section>
+ <div class="note">Ecrok AI — твой помощник для идей, творчества и учёбы. Доступность голосовых функций зависит от браузера. Не вводи пароли и личные данные.</div>
+</main>
+<div class="composer">
+ <form id="form">
+  <input id="prompt" autocomplete="off" placeholder="Напиши сообщение Ecrok AI..." aria-label="Сообщение">
+  <button class="send" aria-label="Отправить">➤</button>
+ </form>
+</div>
+</div>
+<script>
+const chat=document.getElementById('chat'), form=document.getElementById('form'), input=document.getElementById('prompt');
+const voicePanel=document.getElementById('voicePanel'), imagePanel=document.getElementById('imagePanel');
+function add(text,who){const el=document.createElement('div');el.className='msg '+who;el.textContent=text;chat.appendChild(el);el.scrollIntoView({behavior:'smooth',block:'nearest'});return el;}
+function speak(text){
+ if(!document.getElementById('speakReplies').checked || !('speechSynthesis' in window)) return;
+ speechSynthesis.cancel();
+ const utterance=new SpeechSynthesisUtterance(text);
+ utterance.lang='ru-RU'; utterance.rate=1; speechSynthesis.speak(utterance);
+}
+const history=[];
+let busy=false;
+async function send(q){
+ q=q.trim(); if(!q||busy)return;
+ document.getElementById('welcome').style.display='none';
+ document.getElementById('quick').style.display='none';
+ add(q,'user'); input.value='';
+ history.push({role:'user',content:q});
+ const pending=add('Думаю над ответом…','bot');
+ busy=true;
+ const sendButton=form.querySelector('button[type="submit"],button.send');
+ if(sendButton)sendButton.disabled=true;
+ try{
+  const response=await fetch('/api/chat',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({messages:history.slice(-12)})});
+  const data=await response.json().catch(()=>({}));
+  if(!response.ok) throw new Error(data.error||'Не удалось получить ответ от ИИ. Проверь подключение сервера.');
+  const answer=(data.answer||'Не получилось сформировать ответ.').trim();
+  pending.textContent=answer;
+  history.push({role:'assistant',content:answer});
+  speak(answer);
+ }catch(err){
+  pending.textContent=err.message||'Ошибка соединения. Попробуй ещё раз.';
+  history.pop();
+ }finally{
+  busy=false;
+  if(sendButton)sendButton.disabled=false;
+ }
+}
+form.addEventListener('submit',e=>{e.preventDefault();send(input.value)});
+document.querySelectorAll('[data-prompt]').forEach(b=>b.addEventListener('click',()=>send(b.dataset.prompt)));
+
+document.getElementById('voiceToggle').addEventListener('click',()=>{
+ voicePanel.classList.toggle('show'); imagePanel.classList.remove('show');
+});
+document.getElementById('imageToggle').addEventListener('click',()=>{
+ imagePanel.classList.toggle('show'); voicePanel.classList.remove('show');
+});
+document.getElementById('stopVoiceBtn').addEventListener('click',()=>{
+ if('speechSynthesis' in window) speechSynthesis.cancel();
+ if(recognition) recognition.stop();
+ document.getElementById('voiceState').textContent='Озвучивание остановлено.';
+});
+
+let recognition=null;
+const SpeechRecognition=window.SpeechRecognition||window.webkitSpeechRecognition;
+const listenBtn=document.getElementById('listenBtn');
+if(SpeechRecognition){
+ recognition=new SpeechRecognition();
+ recognition.lang='ru-RU'; recognition.interimResults=false; recognition.maxAlternatives=1;
+ recognition.onstart=()=>{document.getElementById('voiceState').textContent='Слушаю... Говори.';listenBtn.textContent='🎙️ Слушаю...';};
+ recognition.onresult=e=>{
+  const spoken=e.results[0][0].transcript;
+  document.getElementById('voiceState').textContent='Распознано: '+spoken;
+  input.value=spoken; send(spoken);
+ };
+ recognition.onerror=e=>{document.getElementById('voiceState').textContent='Не удалось распознать речь: '+e.error+'. Проверь разрешение микрофона.';};
+ recognition.onend=()=>{listenBtn.textContent='🎙️ Начать говорить';};
+ listenBtn.addEventListener('click',()=>{try{recognition.start()}catch(e){document.getElementById('voiceState').textContent='Распознавание уже запущено. Подожди немного.'}});
+}else{
+ listenBtn.disabled=true;
+ document.getElementById('voiceState').textContent='Этот браузер не поддерживает распознавание речи. Попробуй актуальный Google Chrome.';
+}
+
+document.getElementById('generateBtn').addEventListener('click',async()=>{
+ const prompt=document.getElementById('imagePrompt').value.trim();
+ const status=document.getElementById('imageStatus'), result=document.getElementById('imageResult'), btn=document.getElementById('generateBtn');
+ if(!prompt){status.textContent='Сначала напиши, какое изображение создать.';return;}
+ btn.disabled=true; status.textContent='Проверяю подключение генератора...'; result.replaceChildren();
+ try{
+  const response=await fetch('/api/images',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({prompt})});
+  if(!response.ok) throw new Error(response.status===404?'Генератор изображений пока не подключён.':'Сервис изображений временно недоступен.');
+  const data=await response.json();
+  if(!data.imageUrl) throw new Error('Сервер не вернул ссылку на изображение.');
+  const img=document.createElement('img');img.className='generated';img.alt='Изображение, созданное Ecrok AI';img.src=data.imageUrl;result.appendChild(img);
+  status.textContent='Изображение готово!';
+ }catch(err){
+  status.textContent=err.message||'Не удалось создать изображение.';
+ }finally{btn.disabled=false;}
+});
+if('serviceWorker' in navigator && location.protocol.startsWith('http')) navigator.serviceWorker.register('./sw.js').catch(()=>{});
+</script>
+</body></html>
